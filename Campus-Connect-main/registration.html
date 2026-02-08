@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AITAM Notice Board - Register</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "foreground-light": "#111827",
+              "foreground-dark": "#f9fafb",
+              "subtle-light": "#6b7280",
+              "subtle-dark": "#9ca3af",
+              "border-light": "#e5e7eb",
+              "border-dark": "#374151",
+            },
+            fontFamily: {
+              display: ["Manrope"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .form-input {
+        --tw-ring-color: transparent;
+      }
+      /* Neon Popup Styles */
+      .neon-popup {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 25px;
+        border-radius: 8px;
+        font-weight: bold;
+        z-index: 50;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        display: none;
+      }
+      .neon-popup.success {
+        background-color: #000;
+        color: #0f0;
+        border: 2px solid #0f0;
+        box-shadow: 0 0 10px #0f0, inset 0 0 5px #0f0;
+        text-shadow: 0 0 5px #0f0;
+      }
+      .neon-popup.error {
+        background-color: #000;
+        color: #f00;
+        border: 2px solid #f00;
+        box-shadow: 0 0 10px #f00, inset 0 0 5px #f00;
+        text-shadow: 0 0 5px #f00;
+      }
+    </style>
+  </head>
+  <body class="bg-background-light dark:bg-background-dark font-display">
+    <div class="flex flex-col min-h-screen">
+      <header
+        class="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-border-light bg-background-light/80 px-4 backdrop-blur-sm dark:border-border-dark dark:bg-background-dark/80 sm:px-6 lg:px-8"
+      >
+        <div class="flex items-center gap-6">
+          <a class="flex items-center gap-2" href="index.html">
+            <span class="material-symbols-outlined text-primary text-4xl">
+              campaign
+            </span>
+            <h1
+              class="text-lg font-bold text-foreground-light dark:text-foreground-dark"
+            >
+              AITAM NOTICE BOARD
+            </h1>
+          </a>
+          <nav class="hidden items-center gap-6 md:flex">
+            <a
+              class="text-sm font-medium text-subtle-light hover:text-primary dark:text-subtle-dark dark:hover:text-primary"
+              href="index.html"
+              >Home</a
+            >
+      
+            
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            class="px-4 py-2 text-sm font-bold text-gray-900 dark:text-white bg-background-light dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            href="login.html"
+          >
+            Login
+          </a>
+          <a
+            class="px-4 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-opacity-90 transition-colors"
+            href="registration.html"
+            >Sign Up</a
+          >
+        </div>
+      </header>
+      <main
+        class="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+      >
+        <div
+          class="w-full max-w-lg space-y-8 bg-white dark:bg-background-dark p-8 rounded-xl shadow-lg"
+        >
+          <!-- Neon Popups -->
+          <div id="success-popup" class="neon-popup success">
+            Successfully Registered!
+          </div>
+          <div id="error-popup" class="neon-popup error">
+            Registration Failed!
+          </div>
+
+          <div>
+            <h2
+              class="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white"
+            >
+              Create your account
+            </h2>
+            <p
+              class="mt-2 text-center text-sm text-gray-600 dark:text-gray-400"
+            >
+              Join our community of students and administrators.
+            </p>
+          </div>
+          <!-- Error Message Display -->
+          <div
+            id="error-message"
+            class="text-center text-red-500 text-sm"
+          ></div>
+
+          <form
+            class="mt-8 space-y-6"
+            id="registration-form"
+            x-data="{ role: 'user' }"
+            novalidate
+          >
+            <input type="hidden" name="role" x-model="role" />
+
+            <!-- Role Slider -->
+            <div
+              class="relative bg-gray-200 dark:bg-gray-700 rounded-lg p-1 flex h-12"
+            >
+              <div
+                class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-primary rounded-md transition-transform duration-300 ease-in-out"
+                :class="{'translate-x-0': role === 'user', 'translate-x-full': role === 'organizer'}"
+              ></div>
+              <button
+                type="button"
+                @click="role = 'user'"
+                class="flex-1 relative z-10 text-sm font-bold transition-colors duration-300"
+                :class="{'text-white': role === 'user', 'text-gray-700 dark:text-gray-300': role !== 'user'}"
+              >
+                Student
+              </button>
+              <button
+                type="button"
+                @click="role = 'organizer'"
+                class="flex-1 relative z-10 text-sm font-bold transition-colors duration-300"
+                :class="{'text-white': role === 'organizer', 'text-gray-700 dark:text-gray-300': role !== 'organizer'}"
+              >
+                Organizer
+              </button>
+            </div>
+
+            <div class="rounded-lg shadow-sm -space-y-px">
+              <div>
+                <label class="sr-only" for="full-name">Full Name</label>
+                <input
+                  class="form-input appearance-none rounded-t-lg relative block w-full px-3 py-3 border border-gray-300 dark:border-gray-700 placeholder-gray-500 text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+                  id="full-name"
+                  name="full-name"
+                  placeholder="Full Name"
+                  required=""
+                  type="text"
+                />
+              </div>
+              <div>
+                <label class="sr-only" for="student-id">College ID</label>
+                <input
+                  class="form-input appearance-none relative block w-full px-3 py-3 border border-gray-300 dark:border-gray-700 placeholder-gray-500 text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+                  id="student-id"
+                  name="student-id"
+                  placeholder="College ID"
+                  type="text"
+                  required
+                />
+              </div>
+              <div>
+                <label class="sr-only" for="email-address">College Email</label>
+                <input
+                  autocomplete="email"
+                  class="form-input appearance-none relative block w-full px-3 py-3 border border-gray-300 dark:border-gray-700 placeholder-gray-500 text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+                  id="email-address"
+                  name="email"
+                  placeholder="College Email"
+                  required=""
+                  type="email"
+                />
+              </div>
+              <div>
+                <label class="sr-only" for="password">Password</label>
+                <input
+                  autocomplete="new-password"
+                  class="form-input appearance-none relative block w-full px-3 py-3 border border-gray-300 dark:border-gray-700 placeholder-gray-500 text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+                  id="password"
+                  name="password"
+                  placeholder="Password"
+                  required=""
+                  type="password"
+                  @input="checkStrength($event.target.value)"
+                />
+              </div>
+              <div>
+                <label class="sr-only" for="confirm-password"
+                  >Confirm Password</label
+                >
+                <input
+                  autocomplete="new-password"
+                  class="form-input appearance-none rounded-b-lg relative block w-full px-3 py-3 border border-gray-300 dark:border-gray-700 placeholder-gray-500 text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+                  id="confirm-password"
+                  name="confirm-password"
+                  placeholder="Confirm Password"
+                  required=""
+                  type="password"
+                />
+              </div>
+            </div>
+
+            <!-- Password Strength Indicator -->
+            <div
+              class="flex gap-1 h-1 mt-2"
+              x-data="{ strength: 0 }"
+              @input.window="if($event.target.id === 'password') strength = calculateStrength($event.target.value)"
+            >
+              <div
+                class="flex-1 rounded-full transition-colors duration-300"
+                :class="strength >= 1 ? 'bg-red-500' : 'bg-gray-200 dark:bg-gray-700'"
+              ></div>
+              <div
+                class="flex-1 rounded-full transition-colors duration-300"
+                :class="strength >= 2 ? 'bg-yellow-500' : 'bg-gray-200 dark:bg-gray-700'"
+              ></div>
+              <div
+                class="flex-1 rounded-full transition-colors duration-300"
+                :class="strength >= 3 ? 'bg-blue-500' : 'bg-gray-200 dark:bg-gray-700'"
+              ></div>
+              <div
+                class="flex-1 rounded-full transition-colors duration-300"
+                :class="strength >= 4 ? 'bg-green-500' : 'bg-gray-200 dark:bg-gray-700'"
+              ></div>
+            </div>
+            <p
+              class="text-xs text-right text-gray-500"
+              x-text="['Weak', 'Fair', 'Good', 'Strong'][Math.max(0, Math.min(3, strength - 1))] || 'Enter Password'"
+            ></p>
+
+            <div class="flex items-center">
+              <input
+                class="h-4 w-4 text-primary focus:ring-primary border-gray-300 dark:border-gray-600 rounded"
+                id="terms"
+                name="terms"
+                required=""
+                type="checkbox"
+              />
+              <label
+                class="ml-2 block text-sm text-gray-900 dark:text-gray-300"
+                for="terms"
+              >
+                I agree to the
+                <a
+                  class="font-medium text-primary hover:text-opacity-80"
+                  href="#"
+                  >Terms and Conditions</a
+                >
+              </label>
+            </div>
+            <div>
+              <button
+                class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-primary hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background-light dark:focus:ring-offset-background-dark focus:ring-primary"
+                type="submit"
+              >Register
+                <span
+                  x-text="role === 'user' ? 'Register as Student' : 'Request Organizer Access'"
+                ></span>
+              </button>
+            </div>
+          </form>
+          <div class="text-center">
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              Already have an account?
+              <a
+                class="font-medium text-primary hover:text-opacity-80"
+                href="login.html"
+              >
+                Log in
+              </a>
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script
+      defer=""
+      src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"
+    ></script>
+    <script>
+      function calculateStrength(password) {
+        let s = 0;
+        if (password.length > 5) s++;
+        if (password.length > 8) s++;
+        if (/[A-Z]/.test(password)) s++;
+        if (/[0-9]/.test(password)) s++;
+        return s;
+      }
+    </script>
+    <!-- Inline Registration Logic -->
+    <script type="module">
+      import { auth, db } from "./assets/js/firebaseOptions.js";
+      import {
+        createUserWithEmailAndPassword,
+        updateProfile,
+      } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+      import {
+        doc,
+        setDoc,
+      } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
+
+      const form = document.getElementById("registration-form");
+      const errorMsg = document.getElementById("error-message");
+      const successPopup = document.getElementById("success-popup");
+      const errorPopup = document.getElementById("error-popup");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorMsg.textContent = "";
+
+        const fullName = document.getElementById("full-name").value;
+        const email = document.getElementById("email-address").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirm-password").value;
+        // Get role from Alpine data or hidden input
+        const roleInput = document.querySelector('input[name="role"]');
+        const selectedRole = roleInput ? roleInput.value : "user";
+
+        if (password !== confirmPassword) {
+          errorMsg.textContent = "Passwords do not match";
+          return;
+        }
+
+        try {
+          const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+          const user = userCredential.user;
+
+          await updateProfile(user, { displayName: fullName });
+
+          // Determine role to save. If organizer, save as 'organizer_pending'
+          const dbRole =
+            selectedRole === "organizer" ? "organizer_pending" : "student";
+
+          await setDoc(doc(db, "users", user.uid), {
+            uid: user.uid,
+            name: fullName,
+            email: email,
+            role: dbRole,
+            createdAt: new Date().toISOString(),
+          });
+
+          successPopup.style.display = "block";
+          setTimeout(() => (window.location.href = "login.html"), 1500);
+        } catch (error) {
+          console.error(error);
+          errorMsg.textContent = error.message;
+          errorPopup.style.display = "block";
+          setTimeout(() => (errorPopup.style.display = "none"), 3000);
+        }
+      });
+    </script>
+  </body>
+</html>
